@@ -1,6 +1,6 @@
 from flask import Flask , request
 import json
-from Food import getMeals
+from Food import getMeals2
 app = Flask(__name__)
 
 
@@ -15,8 +15,8 @@ def index():
         print(data)
         ingrd =data.get("ingredients")
         print(ingrd)
-        wajbat = getMeals(ingrd)
-        if wajbat is not None:
+        wajbat = getMeals2(ingrd)
+        if wajbat is not None and len(wajbat)!=0:
             return {"valid" : True , "meals" : wajbat}
         return  {"valid" : False }
     else:
