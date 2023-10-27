@@ -46,11 +46,17 @@ def getMeals2(ingredientsIDS: list):
     for meal in meals:
         ids = [i.get("id") for i in meal["ingredients"]]
         check = [(id in ids) for id in ingredientsIDS]
-        rslt.append([check.count(False),
+        item = [check.count(False),
                      meals.index(meal),
-                     int(((len(check) - check.count(False)) / len(ingredientsIDS)) * 100)])
+                     int(((len(check) - check.count(False)) / len(ingredientsIDS)) * 100)]
+        if item not in rslt:
+            rslt.append(item)
     rslt.sort(key=lambda x: (x[0]))
-    return [{"scor": k[2], "meal": meals[k[1]]} for k in rslt[:10]]
+    if len(rslt) > 10:
+        return [{"scor": k[2], "meal": meals[k[1]]} for k in rslt[:10]]
+    else:
+        return [{"scor": k[2], "meal": meals[k[1]]} for k in rslt]
+
 
 
 Meals = read("files/meals_base.json")
