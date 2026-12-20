@@ -1,6 +1,6 @@
 import pymongo
 import yaml
-cred = "mongodb+srv://dragoo:mounir2002@atlascluster.udlfih7.mongodb.net/?retryWrites=true&w=majority"
+cred = ""
 
 
 client = pymongo.MongoClient(cred)
